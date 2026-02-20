@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISAC - Innovative Systems | Engineering the Future of Systems</title>
+
+    <!-- SEO & Meta Tags -->
+    <meta name="description"
+        content="ISAC - Innovative Systems offers cutting-edge Software Development, Web Design, and Social Media Marketing services. Transform your business with our expert solutions.">
+    <meta name="keywords"
+        content="software development, web design, social media marketing, POS systems, inventory management, Ratnapura business">
+    <meta name="author" content="ISAC - Innovative Systems">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="ISAC - Innovative Systems | Engineering the Future of Systems">
+    <meta property="og:description"
+        content="Transform your business with our cutting-edge Software Development, Web Design, and Social Media Marketing services.">
+    <meta property="og:image" content="https://your-domain.com/assets/Logo.png">
+    <meta property="og:url" content="https://your-domain.com">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ISAC - Innovative Systems">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ISAC - Innovative Systems | Engineering the Future of Systems">
+    <meta name="twitter:description"
+        content="Transform your business with our cutting-edge Software Development, Web Design, and Social Media Marketing services.">
+    <meta name="twitter:image" content="https://your-domain.com/assets/Logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32"
+        href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==">
+    <link rel="icon" type="image/png" sizes="16x16"
+        href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body class="bg-[#101014] text-white" x-data="{ 
+    mobileMenuOpen: false,
+    showBackToTop: false,
+    activeModal: null,
+    modals: {
+        software: {
+            title: 'Software Development',
+            icon: 'code',
+            description: 'Transform your manual business processes into efficient digital solutions.',
+            expertise: [
+                'POS Systems - Complete point-of-sale solutions for retail and hospitality',
+                'Inventory Management - Real-time tracking and automated stock management',
+                'Manual-to-Digital Transition - Convert paper-based processes to digital workflows',
+                'Custom Business Applications - Tailored solutions for your unique needs'
+            ],
+            technologies: ['React', 'Node.js', 'Python', 'PostgreSQL', 'MongoDB'],
+            timeline: '4-12 weeks depending on complexity'
+        },
+        web: {
+            title: 'Web Designing',
+            icon: 'palette',
+            description: 'Stunning, responsive websites that captivate your audience and drive conversions.',
+            expertise: [
+                'Responsive Design - Perfect experience on all devices',
+                'UI/UX Design - User-centered design principles',
+                'E-commerce Solutions - Complete online stores',
+                'Performance Optimization - Lightning-fast loading speeds'
+            ],
+            technologies: ['React', 'Vue.js', 'Tailwind CSS', 'Next.js', 'WordPress'],
+            timeline: '2-8 weeks depending on complexity'
+        },
+        marketing: {
+            title: 'Social Media Marketing',
+            icon: 'trending-up',
+            description: 'Strategic social media campaigns focused on the Ratnapura business community.',
+            expertise: [
+                'Ratnapura Business Community - Local market expertise and connections',
+                'Social Media Branding - Complete brand identity development',
+                'Content Strategy - Engaging content that resonates locally',
+                'Analytics & Reporting - Data-driven campaign optimization'
+            ],
+            technologies: ['Facebook Business', 'Instagram Marketing', 'LinkedIn', 'Google Analytics', 'Buffer'],
+            timeline: 'Ongoing with monthly reviews'
+        }
+    },
+    init() {
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+            easing: 'ease-in-out'
+        });
+        
+        // Back to top button visibility
+        window.addEventListener('scroll', () => {
+            this.showBackToTop = window.pageYOffset > 300;
+        });
+        
+        // Re-initialize Lucide icons after DOM changes
+        this.$nextTick(() => {
+            lucide.createIcons();
+        });
+    },
+    openModal(service) {
+        this.activeModal = service;
+        document.body.style.overflow = 'hidden';
+    },
+    closeModal() {
+        this.activeModal = null;
+        document.body.style.overflow = 'auto';
+    },
+    scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    copyEmail() {
+        navigator.clipboard.writeText('info@isacinnovatives.com');
+        // Show toast or feedback
+        alert('Email copied to clipboard!');
+    }
+}">
+
+    <!-- Sticky Navbar -->
+    <header class="sticky top-0 z-50 glass-nav border-b border-gray-800">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <img src="assets/Logo.png" alt="ISAC Logo" class="h-10 w-auto logo-shimmer">
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-gray-300 hover:text-electric-blue transition-colors">Services</a>
+                    <a href="#about" class="text-gray-300 hover:text-electric-blue transition-colors">About</a>
+                    <a href="#contact"
+                        class="bg-electric-blue text-[#101014] px-4 py-2 rounded-lg font-semibold hover:bg-opacity-90 transition-all magnetic-btn">
+                        Get a Quote
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button @click="mobileMenuOpen = !mobileMenuOpen"
+                    class="md:hidden text-gray-300 hover:text-electric-blue">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div x-show="mobileMenuOpen" x-transition class="md:hidden border-t border-gray-800">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="#services"
+                        class="block px-3 py-2 text-gray-300 hover:text-electric-blue transition-colors">Services</a>
+                    <a href="#about"
+                        class="block px-3 py-2 text-gray-300 hover:text-electric-blue transition-colors">About</a>
+                    <a href="#contact"
+                        class="block px-3 py-2 bg-electric-blue text-[#101014] rounded-lg font-semibold text-center">
+                        Get a Quote
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden hero-mesh-bg">
+        <div class="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl sm:text-6xl lg:text-8xl font-black mb-6 leading-tight tracking-tighter"
+                id="hero-headline">
+                Engineering the<br>
+                <span class="text-electric-blue">Future of Systems</span>
+            </h1>
+            <p class="text-xl sm:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto leading-relaxed" data-aos="fade-up"
+                data-aos-delay="500">
+                Transforming businesses through cutting-edge <span class="text-electric-blue font-semibold">Software
+                    Development</span>,
+                stunning <span class="text-electric-blue font-semibold">Web Design</span>, and strategic
+                <span class="text-electric-blue font-semibold">Social Media Marketing</span>
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center" data-aos="fade-up" data-aos-delay="700">
+                <a href="#contact"
+                    class="bg-electric-blue text-[#101014] px-10 py-5 rounded-full font-bold text-lg hover:bg-opacity-90 transition-all magnetic-btn">
+                    Start Your Project
+                </a>
+                <a href="#services"
+                    class="border-2 border-electric-blue text-electric-blue px-10 py-5 rounded-full font-bold text-lg hover:bg-electric-blue hover:text-[#101014] transition-all magnetic-btn">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 bg-[#0a0a0d]">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black mb-4 tracking-tighter">Our Services</h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">Comprehensive solutions for your digital
+                    transformation, built with Stripe-level precision.</p>
+            </div>
+
+            <div class="bento-grid">
+                <!-- Software Development Card (Main) -->
+                <div @click="openModal('software')" class="bento-item bento-main group cursor-pointer"
+                    data-aos="fade-up">
+                    <div
+                        class="w-20 h-20 bg-electric-blue/10 rounded-2xl flex items-center justify-center mb-10 group-hover:bg-electric-blue/20 transition-all">
+                        <i data-lucide="code" class="w-10 h-10 text-electric-blue"></i>
+                    </div>
+                    <h3 class="text-3xl sm:text-4xl font-black mb-6 tracking-tight">Software Development</h3>
+                    <p class="text-xl text-gray-400 mb-10 leading-relaxed">We specialize in custom <span
+                            class="text-white font-semibold">POS and Inventory systems</span>. Our core mission is
+                        transitioning Ratnapura businesses from slow manual ledgers to high-speed digital systems.</p>
+                    <div class="flex items-center text-electric-blue font-bold group-hover:gap-2 transition-all">
+                        <span>Explore our core strength</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Web Design Card -->
+                <div @click="openModal('web')" class="bento-item bento-secondary group cursor-pointer"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex flex-col h-full justify-between">
+                        <div>
+                            <div
+                                class="w-16 h-16 bg-electric-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-electric-blue/20 transition-all">
+                                <i data-lucide="palette" class="w-8 h-8 text-electric-blue"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4">Web Designing</h3>
+                            <p class="text-gray-400 leading-relaxed">Clean, responsive designs that give local
+                                businesses an <span class="text-white font-semibold">international online
+                                    presence</span>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Media Marketing Card -->
+                <div @click="openModal('marketing')" class="bento-item bento-secondary group cursor-pointer"
+                    data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex flex-col h-full justify-between">
+                        <div>
+                            <div
+                                class="w-16 h-16 bg-electric-blue/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-electric-blue/20 transition-all">
+                                <i data-lucide="trending-up" class="w-8 h-8 text-electric-blue"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4">Social Media Marketing</h3>
+                            <p class="text-gray-400 leading-relaxed">Strong, professional brand identities specifically
+                                <span class="text-white font-semibold">tailored to the local market</span>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Our Process</h2>
+                <p class="text-xl text-gray-400">Simple, transparent, and effective</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                <!-- Step 1 -->
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div
+                        class="w-20 h-20 bg-electric-blue text-[#101014] rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6">
+                        1
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Consult</h3>
+                    <p class="text-gray-400">We understand your business goals and requirements through detailed
+                        consultation.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div
+                        class="w-20 h-20 bg-electric-blue text-[#101014] rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6">
+                        2
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Develop</h3>
+                    <p class="text-gray-400">Our expert team builds your solution using cutting-edge technologies and
+                        best practices.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div
+                        class="w-20 h-20 bg-electric-blue text-[#101014] rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6">
+                        3
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Deploy</h3>
+                    <p class="text-gray-400">We launch your solution and provide ongoing support to ensure continued
+                        success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-[#0a0a0d]">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Get Started Today</h2>
+                <p class="text-xl text-gray-400">Let's discuss how we can transform your business</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto" data-aos="fade-up">
+                <form class="bg-[#101014] border border-gray-800 rounded-xl p-8" x-data="{ submitted: false }"
+                    @submit.prevent="submitted = true">
+                    <div x-show="!submitted">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-300 mb-2">Name *</label>
+                                <input type="text" required
+                                    class="w-full bg-[#1a1a1f] border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-electric-blue focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 mb-2">Email *</label>
+                                <input type="email" required
+                                    class="w-full bg-[#1a1a1f] border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-electric-blue focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-gray-300 mb-2">Company</label>
+                            <input type="text"
+                                class="w-full bg-[#1a1a1f] border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-electric-blue focus:outline-none">
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-gray-300 mb-2">Service Interested In</label>
+                            <select
+                                class="w-full bg-[#1a1a1f] border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-electric-blue focus:outline-none">
+                                <option value="">Select a service</option>
+                                <option value="software">Software Development</option>
+                                <option value="web">Web Designing</option>
+                                <option value="social">Social Media Marketing</option>
+                                <option value="all">All Services</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-gray-300 mb-2">Project Details</label>
+                            <textarea rows="4"
+                                class="w-full bg-[#1a1a1f] border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-electric-blue focus:outline-none"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-electric-blue text-[#101014] px-6 py-4 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all">
+                            Send Message
+                        </button>
+                    </div>
+
+                    <div x-show="submitted" class="text-center py-12">
+                        <div
+                            class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="check-circle" class="w-10 h-10 text-green-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Thank You!</h3>
+                        <p class="text-gray-400">We'll get back to you within 24 hours.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#101014] border-t border-gray-800 py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center mb-4 md:mb-0">
+                <img src="assets/Logo.png" alt="ISAC Logo" class="h-8 w-auto mr-3">
+                <span class="text-gray-400">© 2024 ISAC - Innovative Systems. All rights reserved.</span>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <div class="flex items-center space-x-2">
+                    <span class="text-gray-400">info@isacinnovatives.com</span>
+                    <button @click="copyEmail()"
+                        class="text-electric-blue hover:text-electric-blue/80 transition-colors" title="Copy email">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-electric-blue transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-electric-blue transition-colors">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-electric-blue transition-colors">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-electric-blue transition-colors">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        </div>
+    </footer>
+
+    <!-- Service Modals -->
+    <template x-if="activeModal">
+        <div class="modal-overlay" x-show="activeModal" @click.self="closeModal()">
+            <div class="modal-content p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-electric-blue/10 rounded-lg flex items-center justify-center mr-4">
+                            <i :data-lucide="modals[activeModal].icon" class="w-6 h-6 text-electric-blue"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold" x-text="modals[activeModal].title"></h3>
+                            <p class="text-gray-400" x-text="modals[activeModal].description"></p>
+                        </div>
+                    </div>
+                    <button @click="closeModal()" class="text-gray-400 hover:text-white">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3 text-electric-blue">Our Expertise</h4>
+                        <ul class="space-y-2">
+                            <template x-for="item in modals[activeModal].expertise">
+                                <li class="flex items-start">
+                                    <i data-lucide="check-circle"
+                                        class="w-4 h-4 text-electric-blue mr-2 mt-1 flex-shrink-0"></i>
+                                    <span class="text-gray-300" x-text="item"></span>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3 text-electric-blue">Technologies</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <template x-for="tech in modals[activeModal].technologies">
+                                <span class="bg-[#1a1a1f] border border-gray-700 px-3 py-1 rounded-full text-sm"
+                                    x-text="tech"></span>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3 text-electric-blue">Timeline</h4>
+                        <p class="text-gray-300" x-text="modals[activeModal].timeline"></p>
+                    </div>
+
+                    <div class="pt-4 border-t border-gray-800">
+                        <a href="#contact" @click="closeModal()"
+                            class="w-full bg-electric-blue text-[#101014] px-6 py-3 rounded-lg font-bold text-center hover:bg-opacity-90 transition-all">
+                            Get a Quote for This Service
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Back to Top Button -->
+    <button @click="scrollToTop()" x-show="showBackToTop" x-transition class="back-to-top">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Text Reveal Animation
+        function initTextReveal() {
+            const headline = document.getElementById('hero-headline');
+            const text = headline.innerHTML;
+            const lines = text.split('<br>');
+
+            headline.innerHTML = lines.map(line => {
+                if (line.includes('<span')) {
+                    const spanMatch = line.match(/(.*)<span.*?>(.*)<\/span>(.*)/);
+                    if (spanMatch) {
+                        return `<div class="text-reveal">${wrapLetters(spanMatch[1])}<span class="text-electric-blue">${wrapLetters(spanMatch[2])}</span>${wrapLetters(spanMatch[3])}</div>`;
+                    }
+                }
+                return `<div class="text-reveal">${wrapLetters(line)}</div>`;
+            }).join('<br>');
+
+            function wrapLetters(text) {
+                return text.split('').map(char =>
+                    char === ' ' ? ' ' : `<span class="letter">${char}</span>`
+                ).join('');
+            }
+
+            const letters = document.querySelectorAll('.letter');
+            letters.forEach((letter, i) => {
+                setTimeout(() => {
+                    letter.classList.add('reveal');
+                }, 50 * i);
+            });
+        }
+
+        // Magnetic CTA Effect
+        function initMagneticButtons() {
+            const buttons = document.querySelectorAll('.magnetic-btn');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+
+                    btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                });
+
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate(0, 0)';
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTextReveal();
+            initMagneticButtons();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Re-initialize icons when Alpine.js updates the DOM
+        document.addEventListener('alpine:initialized', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>
